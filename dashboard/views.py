@@ -3,8 +3,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
-from .models import Project, Task, LearningGoal
+from .models import Project, Task, LearningGoal,Activity
 from .forms import ProjectForm, TaskForm, LearningGoalForm
+
 
 
 @login_required
@@ -45,6 +46,11 @@ def developer_dashboard(request):
         user=request.user
     ).order_by("-updated_at")[:3]
 
+    # Recent activities
+    recent_activities = Activity.objects.filter(
+        user=request.user
+    ).order_by("-created_at")[:5]
+
     context = {
         "projects_count": projects_count,
         "tasks_count": tasks_count,
@@ -53,6 +59,7 @@ def developer_dashboard(request):
         "recent_projects": recent_projects,
         "upcoming_tasks": upcoming_tasks,
         "learning_goals": learning_goals,
+        "recent_activities": recent_activities,
     }
 
     return render(
@@ -60,6 +67,7 @@ def developer_dashboard(request):
         "dashboard/developer_dashboard.html",
         context
     )
+
 
 
 @login_required
@@ -95,6 +103,13 @@ def project_create(request):
             project.user = request.user
             project.save()
 
+            # Record project creation activity
+            Activity.objects.create(
+                user=request.user,
+                activity_type=Activity.ActivityType.PROJECT_CREATED,
+                description=f"Created a new project: {project.title}",
+            )
+
             messages.success(request, "Project created successfully!")
             return redirect("project_list")
 
@@ -120,7 +135,21 @@ def project_edit(request, project_id):
         form = ProjectForm(request.POST, instance=project)
 
         if form.is_valid():
+            previous_status = project.status
+
             form.save()
+
+            # Record activity when the project becomes completed
+            if (
+                previous_status != Project.Status.COMPLETED
+                and project.status == Project.Status.COMPLETED
+            ):
+                Activity.objects.create(
+                    user=request.user,
+                    activity_type=Activity.ActivityType.PROJECT_COMPLETED,
+                    description=f"Completed project: {project.title}",
+                )
+
             messages.success(request, "Project updated successfully!")
             return redirect("project_list")
 
@@ -165,6 +194,7 @@ def task_list(request):
     )
 
 
+
 @login_required
 def task_create(request):
     if request.method == "POST":
@@ -174,6 +204,13 @@ def task_create(request):
             task = form.save(commit=False)
             task.user = request.user
             task.save()
+
+            # Record task creation activity
+            Activity.objects.create(
+                user=request.user,
+                activity_type=Activity.ActivityType.TASK_CREATED,
+                description=f"Created a new task: {task.title}",
+            )
 
             messages.success(request, "Task created successfully!")
             return redirect("task_list")
@@ -188,6 +225,7 @@ def task_create(request):
     )
 
 
+
 @login_required
 def task_edit(request, task_id):
     task = get_object_or_404(
@@ -200,7 +238,21 @@ def task_edit(request, task_id):
         form = TaskForm(request.POST, instance=task)
 
         if form.is_valid():
+            previous_status = task.status
+
             form.save()
+
+            # Record activity only when the task becomes completed
+            if (
+                previous_status != Task.Status.COMPLETED
+                and task.status == Task.Status.COMPLETED
+            ):
+                Activity.objects.create(
+                    user=request.user,
+                    activity_type=Activity.ActivityType.TASK_COMPLETED,
+                    description=f"Completed task: {task.title}",
+                )
+
             messages.success(request, "Task updated successfully!")
             return redirect("task_list")
 
@@ -215,6 +267,8 @@ def task_edit(request, task_id):
             "task": task
         }
     )
+
+    
 
 
 @login_required
@@ -245,6 +299,7 @@ def learning_goal_list(request):
     )
 
 
+
 @login_required
 def learning_goal_create(request):
     if request.method == "POST":
@@ -254,6 +309,13 @@ def learning_goal_create(request):
             goal = form.save(commit=False)
             goal.user = request.user
             goal.save()
+
+            # Record learning goal creation activity
+            Activity.objects.create(
+                user=request.user,
+                activity_type=Activity.ActivityType.LEARNING_CREATED,
+                description=f"Created a new learning goal: {goal.title}",
+            )
 
             messages.success(request, "Learning goal created successfully!")
             return redirect("learning_goal_list")
@@ -268,6 +330,7 @@ def learning_goal_create(request):
     )
 
 
+
 @login_required
 def learning_goal_edit(request, goal_id):
     goal = get_object_or_404(
@@ -280,7 +343,33 @@ def learning_goal_edit(request, goal_id):
         form = LearningGoalForm(request.POST, instance=goal)
 
         if form.is_valid():
+            previous_progress = goal.progress
+            previous_status = goal.status
+
             form.save()
+
+            # Record learning progress update
+            if goal.progress != previous_progress:
+                Activity.objects.create(
+                    user=request.user,
+                    activity_type=Activity.ActivityType.LEARNING_PROGRESS,
+                    description=(
+                        f"Updated {goal.title} learning progress "
+                        f"to {goal.progress}%"
+                    ),
+                )
+
+            # Record learning goal completion
+            if (
+                previous_status != LearningGoal.Status.COMPLETED
+                and goal.status == LearningGoal.Status.COMPLETED
+            ):
+                Activity.objects.create(
+                    user=request.user,
+                    activity_type=Activity.ActivityType.LEARNING_COMPLETED,
+                    description=f"Completed learning goal: {goal.title}",
+                )
+
             messages.success(request, "Learning goal updated successfully!")
             return redirect("learning_goal_list")
 

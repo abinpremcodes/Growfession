@@ -489,6 +489,70 @@
             </section>
 
 
+            <!-- Recent Activity -->
+            <section class="content-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">YOUR DEVELOPER JOURNEY</p>
+                        <h2>Recent Activity</h2>
+
+                        <p class="section-description">
+                            A history of your latest projects, tasks,
+                            and learning achievements.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-list">
+
+                    {% for activity in recent_activities %}
+
+                        <div class="dashboard-list-item">
+
+                            <div class="dashboard-list-content">
+
+                                <h3>{{ activity.description }}</h3>
+
+                                <p>
+                                    {{ activity.get_activity_type_display }}
+                                </p>
+
+                                <span class="dashboard-item-date">
+                                    {{ activity.created_at|date:"M d, Y" }}
+                                    at {{ activity.created_at|date:"h:i A" }}
+                                </span>
+
+                            </div>
+
+                            <span class="dashboard-item-status">
+                                Activity
+                            </span>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="dashboard-empty-state">
+                            <h3>No activities yet</h3>
+
+                            <p>
+                                Your development activities will appear here
+                                when you create projects, complete tasks,
+                                and update your learning goals.
+                            </p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
             <!-- Career Opportunities -->
             <section class="content-section">
 

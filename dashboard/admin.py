@@ -1,6 +1,6 @@
 
 from django.contrib import admin
-from .models import Project, Task, LearningGoal
+from .models import Project, Task, LearningGoal, Activity
 
 
 @admin.register(Project)
@@ -61,3 +61,26 @@ class LearningGoalAdmin(admin.ModelAdmin):
     )
 
     ordering = ("target_date", "-created_at")
+
+
+@admin.register(Activity)
+class ActivityAdmin(admin.ModelAdmin):
+    list_display = (
+        "description",
+        "user",
+        "activity_type",
+        "created_at",
+    )
+
+    list_filter = (
+        "activity_type",
+        "created_at",
+    )
+
+    search_fields = (
+        "description",
+        "user__username",
+    )
+
+    ordering = ("-created_at",)
+    readonly_fields = ("created_at",)

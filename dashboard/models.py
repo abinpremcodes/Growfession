@@ -133,3 +133,40 @@ class LearningGoal(models.Model):
 
     def __str__(self):
         return self.title
+
+
+
+class Activity(models.Model):
+
+    class ActivityType(models.TextChoices):
+        PROJECT_CREATED = "PROJECT_CREATED", "Project Created"
+        PROJECT_COMPLETED = "PROJECT_COMPLETED", "Project Completed"
+
+        TASK_CREATED = "TASK_CREATED", "Task Created"
+        TASK_COMPLETED = "TASK_COMPLETED", "Task Completed"
+
+        LEARNING_CREATED = "LEARNING_CREATED", "Learning Goal Created"
+        LEARNING_PROGRESS = "LEARNING_PROGRESS", "Learning Progress Updated"
+        LEARNING_COMPLETED = "LEARNING_COMPLETED", "Learning Goal Completed"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="activities",
+    )
+
+    activity_type = models.CharField(
+        max_length=30,
+        choices=ActivityType.choices,
+    )
+
+    description = models.CharField(max_length=255)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.description
+
