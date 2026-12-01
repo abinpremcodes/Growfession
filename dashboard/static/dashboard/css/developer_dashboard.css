@@ -2614,4 +2614,44 @@ body.modal-open {
 
 
 
+/* =========================================
+   GROWFESSION - DEVELOPER DOODLE THEME
+========================================= */
+
+body {
+    background-color: #F3F5EC;
+    background-image: url("../images/developer-doodle-bg.jfif");
+    background-repeat: repeat;
+    background-size: 650px auto;
+    background-attachment: fixed;
+}
+
+/* Make the wallpaper visible across developer pages */
+.dashboard-layout,
+.dashboard-topnav-layout,
+.main-content {
+    background-color: transparent;
+}
+
+@media (max-width: 760px) {
+    body {
+        background-size: 450px auto;
+        background-attachment: scroll;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
