@@ -17,8 +17,82 @@
 
     {% include 'includes/_toast_messages.html' %}
 
-    <div class="dashboard-layout">
+    <div class="dashboard-layout dashboard-topnav-layout">
 
+        <!-- TOP NAVIGATION -->
+        <header class="app-header">
+
+            <a href="{% url 'developer_dashboard' %}" class="app-brand">
+                <h2>Growfession<span>.</span></h2>
+                <p>Developer Platform</p>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="app-nav">
+
+                <a href="{% url 'developer_dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'project_list' %}" class="active">
+                    My Projects
+                </a>
+
+                <a href="{% url 'task_list' %}">
+                    My Tasks
+                </a>
+
+                <a href="{% url 'learning_goal_list' %}">
+                    Learning Goals
+                </a>
+
+            </nav>
+
+            <!-- User Profile -->
+            <div class="app-user-profile">
+
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div class="user-details">
+                    <strong>{{ request.user.username }}</strong>
+                    <span>Developer</span>
+                </div>
+
+            </div>
+
+            <!-- Mobile Navigation -->
+            <details class="mobile-nav">
+
+                <summary aria-label="Open navigation menu">☰</summary>
+
+                <nav class="mobile-nav-panel">
+
+                    <a href="{% url 'developer_dashboard' %}">
+                        Dashboard
+                    </a>
+
+                    <a href="{% url 'project_list' %}" class="active">
+                        My Projects
+                    </a>
+
+                    <a href="{% url 'task_list' %}">
+                        My Tasks
+                    </a>
+
+                    <a href="{% url 'learning_goal_list' %}">
+                        Learning Goals
+                    </a>
+
+                </nav>
+
+            </details>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
         <main class="main-content">
 
             <header class="topbar">
@@ -28,12 +102,10 @@
                     <h3>My Projects</h3>
                 </div>
 
-                <a href="{% url 'developer_dashboard' %}" class="back-dashboard-btn">
-                    Back to Dashboard
-                </a>
-
             </header>
 
+
+            <!-- PROJECT HERO -->
             <section class="project-hero">
 
                 <div>
@@ -52,6 +124,8 @@
 
             </section>
 
+
+            <!-- ALL PROJECTS -->
             <section class="content-section">
 
                 <div class="project-section-heading">
@@ -66,6 +140,7 @@
                     </span>
 
                 </div>
+
 
                 <div class="project-grid">
 
@@ -85,12 +160,15 @@
 
                             </div>
 
+
                             <h3>{{ project.title }}</h3>
 
                             <p class="project-description">
                                 {{ project.description }}
                             </p>
 
+
+                            <!-- TECHNOLOGIES -->
                             <div class="project-tech-section">
 
                                 <span class="project-detail-label">
@@ -105,22 +183,30 @@
 
                             </div>
 
+
+                            <!-- PROJECT LINKS -->
                             <div class="project-card-links">
 
                                 {% if project.live_url %}
-                                    <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">
+                                    <a href="{{ project.live_url }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
                                         Live Preview ↗
                                     </a>
                                 {% endif %}
 
                                 {% if project.github_url %}
-                                    <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">
+                                    <a href="{{ project.github_url }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
                                         GitHub ↗
                                     </a>
                                 {% endif %}
 
                             </div>
 
+
+                            <!-- PROJECT ACTIONS -->
                             <div class="project-card-actions">
 
                                 <a href="{% url 'project_edit' project.id %}"
@@ -159,7 +245,8 @@
                                 creating your developer portfolio.
                             </p>
 
-                            <a href="{% url 'project_create' %}" class="add-project-btn">
+                            <a href="{% url 'project_create' %}"
+                               class="add-project-btn">
                                 Add Your First Project
                             </a>
 
@@ -171,8 +258,12 @@
 
             </section>
 
+
+            <!-- FOOTER -->
             <footer class="dashboard-footer">
-                <p>Growfession © 2026. Build your future, one step at a time.</p>
+                <p>
+                    Growfession © 2026. Build your future, one step at a time.
+                </p>
             </footer>
 
         </main>
@@ -181,7 +272,6 @@
 
 
     <!-- DELETE CONFIRMATION MODAL -->
-
     <div class="delete-modal-overlay"
          id="deleteModal"
          aria-hidden="true"
@@ -228,7 +318,6 @@
 
 
     <!-- JAVASCRIPT -->
-
     <script src="{% static 'dashboard/js/modal.js' %}" defer></script>
     <script src="{% static 'dashboard/js/toast.js' %}" defer></script>
 

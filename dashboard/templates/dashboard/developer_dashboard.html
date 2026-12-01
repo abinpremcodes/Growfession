@@ -17,84 +17,80 @@
 
     {% include 'includes/_toast_messages.html' %}
 
-    <div class="dashboard-layout">
+    
+<div class="dashboard-layout dashboard-topnav-layout">
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+    <!-- Modern Top Navigation -->
+    <header class="app-header">
 
-            <div class="brand">
-                <h2>Growfession<span>.</span></h2>
-                <p>Developer Platform</p>
+        <a href="{% url 'developer_dashboard' %}" class="app-brand">
+            <h2>Growfession<span>.</span></h2>
+            <p>Developer Platform</p>
+        </a>
+
+        <nav class="app-nav">
+            <a href="{% url 'developer_dashboard' %}" class="active">
+                Dashboard
+            </a>
+
+            <a href="{% url 'project_list' %}">
+                My Projects
+            </a>
+
+            <a href="{% url 'task_list' %}">
+                My Tasks
+            </a>
+
+            <a href="{% url 'learning_goal_list' %}">
+                Learning Goals
+            </a>
+        </nav>
+
+        <div class="app-user-profile">
+            <div class="user-avatar">
+                {{ request.user.username|first|upper }}
             </div>
 
-            <nav class="sidebar-nav">
+            <div class="user-details">
+                <strong>{{ request.user.username }}</strong>
+                <span>Developer</span>
+            </div>
+        </div>
 
-                <p class="nav-heading">WORKSPACE</p>
+        <!-- Mobile Menu -->
+        <details class="mobile-nav">
+            <summary aria-label="Open navigation menu">☰</summary>
 
-                <a href="{% url 'developer_dashboard' %}" class="nav-link active">
+            <nav class="mobile-nav-panel">
+                <a href="{% url 'developer_dashboard' %}" class="active">
                     Dashboard
                 </a>
 
-                <a href="{% url 'project_list' %}" class="nav-link">
+                <a href="{% url 'project_list' %}">
                     My Projects
                 </a>
 
-                <a href="{% url 'task_list' %}" class="nav-link">
+                <a href="{% url 'task_list' %}">
                     My Tasks
                 </a>
 
-                <a href="{% url 'learning_goal_list' %}" class="nav-link">
+                <a href="{% url 'learning_goal_list' %}">
                     Learning Goals
                 </a>
-
-                <p class="nav-heading">CAREER</p>
-
-                <a href="#" class="nav-link">
-                    Find Jobs
-                </a>
-
-                <a href="#" class="nav-link">
-                    My Applications
-                </a>
-
-                <a href="#" class="nav-link">
-                    GitHub Integration
-                </a>
-
             </nav>
+        </details>
 
-            <div class="sidebar-bottom">
-                <p>Build your future, one step at a time.</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">DEVELOPER WORKSPACE</p>
+                <h3>Dashboard</h3>
             </div>
-
-        </aside>
-
-
-        <!-- Main Content -->
-        <main class="main-content">
-
-            <!-- Topbar -->
-            <header class="topbar">
-
-                <div>
-                    <p class="topbar-label">DEVELOPER WORKSPACE</p>
-                    <h3>Dashboard</h3>
-                </div>
-
-                <div class="user-profile">
-
-                    <div class="user-avatar">
-                        {{ request.user.username|first|upper }}
-                    </div>
-
-                    <div class="user-details">
-                        <strong>{{ request.user.username }}</strong>
-                        <span>Developer</span>
-                    </div>
-
-                </div>
-
-            </header>
+        </header>
 
 
             <!-- Welcome Section -->

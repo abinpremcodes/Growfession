@@ -2301,6 +2301,315 @@ body.modal-open {
 }
 
 
+/* ==========================================
+   GROWFESSION - MODERN TOP NAVIGATION
+   Dashboard page only
+========================================== */
+
+.dashboard-topnav-layout {
+    display: block;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Main horizontal header */
+
+.dashboard-topnav-layout .app-header {
+    width: 100%;
+    min-height: 82px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(18, 60, 53, 0.04);
+}
+
+/* Brand */
+
+.dashboard-topnav-layout .app-brand {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.dashboard-topnav-layout .app-brand h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--primary-dark);
+}
+
+.dashboard-topnav-layout .app-brand h2 span {
+    color: var(--primary);
+}
+
+.dashboard-topnav-layout .app-brand p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+}
+
+/* Desktop navigation */
+
+.dashboard-topnav-layout .app-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.dashboard-topnav-layout .app-nav a {
+    text-decoration: none;
+    color: #64736d;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 15px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.dashboard-topnav-layout .app-nav a:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.dashboard-topnav-layout .app-nav a.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* User profile */
+
+.dashboard-topnav-layout .app-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+}
+
+.dashboard-topnav-layout .app-user-profile .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.dashboard-topnav-layout .app-user-profile .user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.dashboard-topnav-layout .app-user-profile .user-details strong {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.dashboard-topnav-layout .app-user-profile .user-details span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* Mobile navigation - hidden on desktop */
+
+.dashboard-topnav-layout .mobile-nav {
+    display: none;
+    position: relative;
+}
+
+.dashboard-topnav-layout .mobile-nav summary {
+    list-style: none;
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.dashboard-topnav-layout .mobile-nav summary::-webkit-details-marker {
+    display: none;
+}
+
+.dashboard-topnav-layout .mobile-nav-panel {
+    position: absolute;
+    top: 53px;
+    right: 0;
+    width: 220px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(18, 60, 53, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dashboard-topnav-layout .mobile-nav-panel a {
+    display: block;
+    padding: 12px 13px;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dashboard-topnav-layout .mobile-nav-panel a:hover,
+.dashboard-topnav-layout .mobile-nav-panel a.active {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+/* Dashboard main content */
+
+.dashboard-topnav-layout .main-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 35px 5%;
+    min-width: 0;
+}
+
+/* Dashboard page heading */
+
+.dashboard-topnav-layout .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.dashboard-topnav-layout .topbar h3 {
+    font-size: 23px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+    .dashboard-topnav-layout .app-header {
+        padding: 0 3%;
+        gap: 12px;
+    }
+
+    .dashboard-topnav-layout .app-nav {
+        gap: 2px;
+    }
+
+    .dashboard-topnav-layout .app-nav a {
+        padding: 10px 9px;
+        font-size: 12px;
+    }
+
+    .dashboard-topnav-layout .app-brand h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-topnav-layout .main-content {
+        padding: 30px 3%;
+    }
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 760px) {
+    .dashboard-topnav-layout .app-header {
+        min-height: 72px;
+        padding: 0 20px;
+        justify-content: space-between;
+    }
+
+    .dashboard-topnav-layout .app-nav {
+        display: none;
+    }
+
+    .dashboard-topnav-layout .mobile-nav {
+        display: block;
+        order: 3;
+    }
+
+    .dashboard-topnav-layout .app-user-profile {
+        margin-left: auto;
+    }
+
+    .dashboard-topnav-layout .app-user-profile .user-details {
+        display: none;
+    }
+
+    .dashboard-topnav-layout .app-brand h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-topnav-layout .main-content {
+        padding: 25px 20px;
+    }
+
+    .dashboard-topnav-layout .topbar {
+        margin-bottom: 25px;
+    }
+}
+
+/* Small phones */
+
+@media (max-width: 420px) {
+    .dashboard-topnav-layout .app-header {
+        min-height: 68px;
+        padding: 0 14px;
+        gap: 10px;
+    }
+
+    .dashboard-topnav-layout .app-brand h2 {
+        font-size: 20px;
+    }
+
+    .dashboard-topnav-layout .app-brand p {
+        font-size: 9px;
+    }
+
+    .dashboard-topnav-layout .app-user-profile .user-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 13px;
+    }
+
+    .dashboard-topnav-layout .mobile-nav summary {
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
+    }
+
+    .dashboard-topnav-layout .main-content {
+        padding: 22px 14px;
+    }
+
+    .dashboard-topnav-layout .topbar h3 {
+        font-size: 20px;
+    }
+}
+
+
+
 
 
 
