@@ -20,50 +20,44 @@
 
 <body class="project-list-page">
 
-    <div class="dashboard-layout">
+    <div class="dashboard-layout dashboard-topnav-layout">
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+        <!-- Modern Top Navigation -->
+        <header class="app-header">
 
-            <div class="brand">
+            <a href="{% url 'developer_dashboard' %}" class="app-brand">
                 <h2>Growfession<span>.</span></h2>
-                <p>Developer Platform</p>
-            </div>
+            </a>
 
-            <nav class="sidebar-nav">
-
-                <p class="nav-heading">WORKSPACE</p>
-
-                <a href="{% url 'developer_dashboard' %}" class="nav-link">
-                    Dashboard
-                </a>
-
-                <a href="{% url 'project_list' %}" class="nav-link">
-                    My Projects
-                </a>
-
-                <a href="{% url 'task_list' %}" class="nav-link">
-                    My Tasks
-                </a>
-
-                <a href="{% url 'learning_goal_list' %}" class="nav-link active">
-                    Learning Goals
-                </a>
-
-                <p class="nav-heading">CAREER</p>
-
-                <a href="#" class="nav-link">Find Jobs</a>
-                <a href="#" class="nav-link">My Applications</a>
-                <a href="#" class="nav-link">GitHub Integration</a>
-
+            <nav class="app-nav">
+                <a href="{% url 'developer_dashboard' %}">Dashboard</a>
+                <a href="{% url 'project_list' %}">My Projects</a>
+                <a href="{% url 'task_list' %}">My Tasks</a>
+                <a href="{% url 'learning_goal_list' %}" class="active">Learning Goals</a>
             </nav>
 
-            <div class="sidebar-bottom">
-                <p>Build your future, one step at a time.</p>
+            <div class="app-user-profile">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
             </div>
 
-        </aside>
+            <!-- Mobile Navigation -->
+            <details class="mobile-nav">
+                <summary>
+                    <span class="mobile-nav-icon">☰</span>
+                </summary>
 
+                <nav class="mobile-nav-panel">
+                    <a href="{% url 'developer_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'project_list' %}">My Projects</a>
+                    <a href="{% url 'task_list' %}">My Tasks</a>
+                    <a href="{% url 'learning_goal_list' %}" class="active">Learning Goals</a>
+                </nav>
+            </details>
+
+        </header>
 
         <!-- Main Content -->
         <main class="main-content">
@@ -76,21 +70,7 @@
                     <h3>Learning Goals</h3>
                 </div>
 
-                <div class="user-profile">
-
-                    <div class="user-avatar">
-                        {{ request.user.username|first|upper }}
-                    </div>
-
-                    <div class="user-details">
-                        <strong>{{ request.user.username }}</strong>
-                        <span>Developer</span>
-                    </div>
-
-                </div>
-
             </header>
-
 
             <!-- Hero Section -->
             <section class="project-hero">
@@ -118,7 +98,6 @@
 
             </section>
 
-
             <!-- Form Section -->
             <section class="content-section">
 
@@ -133,7 +112,6 @@
                     </div>
                 </div>
 
-
                 <!-- Learning Goal Form -->
                 <div class="project-form-container">
 
@@ -146,7 +124,6 @@
                                 {{ form.non_field_errors }}
                             </div>
                         {% endif %}
-
 
                         <!-- Goal Title -->
                         <div class="form-field">
@@ -165,7 +142,6 @@
 
                         </div>
 
-
                         <!-- Description -->
                         <div class="form-field">
 
@@ -182,7 +158,6 @@
                             {% endif %}
 
                         </div>
-
 
                         <!-- Target Date -->
                         <div class="form-field">
@@ -201,7 +176,6 @@
 
                         </div>
 
-
                         <!-- Progress -->
                         <div class="form-field">
 
@@ -219,7 +193,6 @@
 
                         </div>
 
-
                         <!-- Status -->
                         <div class="form-field">
 
@@ -236,7 +209,6 @@
                             {% endif %}
 
                         </div>
-
 
                         <!-- Form Actions -->
                         <div class="project-form-actions">
@@ -260,7 +232,6 @@
                 </div>
 
             </section>
-
 
             <!-- Footer -->
             <footer class="dashboard-footer">

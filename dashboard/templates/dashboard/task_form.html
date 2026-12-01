@@ -16,8 +16,46 @@
 
 <body class="project-list-page">
 
-    <div class="dashboard-layout">
+    <div class="dashboard-layout dashboard-topnav-layout">
 
+        <!-- Modern Top Navigation -->
+        <header class="app-header">
+
+            <a href="{% url 'developer_dashboard' %}" class="app-brand">
+                <h2>Growfession<span>.</span></h2>
+            </a>
+
+            <nav class="app-nav">
+                <a href="{% url 'developer_dashboard' %}">Dashboard</a>
+                <a href="{% url 'project_list' %}">My Projects</a>
+                <a href="{% url 'task_list' %}" class="active">My Tasks</a>
+                <a href="{% url 'learning_goal_list' %}">Learning Goals</a>
+            </nav>
+
+            <div class="app-user-profile">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <details class="mobile-nav">
+                <summary>
+                    <span class="mobile-nav-icon">☰</span>
+                </summary>
+
+                <nav class="mobile-nav-panel">
+                    <a href="{% url 'developer_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'project_list' %}">My Projects</a>
+                    <a href="{% url 'task_list' %}" class="active">My Tasks</a>
+                    <a href="{% url 'learning_goal_list' %}">Learning Goals</a>
+                </nav>
+            </details>
+
+        </header>
+
+        <!-- Main Content -->
         <main class="main-content">
 
             <header class="topbar">
@@ -36,6 +74,7 @@
 
             </header>
 
+            <!-- Hero Section -->
             <section class="project-hero">
 
                 <div>
@@ -57,6 +96,7 @@
 
             </section>
 
+            <!-- Task Form Section -->
             <section class="content-section">
 
                 <div class="project-form-container">
