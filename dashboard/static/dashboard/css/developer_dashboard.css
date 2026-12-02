@@ -330,11 +330,7 @@ body {
    PROJECT FORM PAGE
 ================================== */
 
-.project-form-page {
-    background:
-        radial-gradient(circle at top right, #e3f1e9 0, transparent 35%),
-        var(--background);
-}
+
 
 .project-form-page .main-content {
     max-width: 1200px;
@@ -681,11 +677,7 @@ body {
    MY PROJECTS PAGE
 ================================== */
 
-.project-list-page {
-    background:
-        radial-gradient(circle at top right, #e3f1e9 0, transparent 35%),
-        var(--background);
-}
+
 
 .project-list-page .main-content {
     max-width: 1250px;
@@ -2610,23 +2602,24 @@ body.modal-open {
 
 
 
-
-
-
-
 /* =========================================
-   GROWFESSION - DEVELOPER DOODLE THEME
+   GROWFESSION - LIGHT DEVELOPER DOODLE THEME
 ========================================= */
 
 body {
-    background-color: #F3F5EC;
-    background-image: url("../images/developer-doodle-bg.jfif");
+    background-color: #F7FAF7;
+    background-image:
+        linear-gradient(
+            rgba(247, 250, 247, 0.78),
+            rgba(247, 250, 247, 0.78)
+        ),
+        url("../images/developer-doodle-bg.png");
     background-repeat: repeat;
-    background-size: 650px auto;
+    background-size: auto, 650px auto;
     background-attachment: fixed;
 }
 
-/* Make the wallpaper visible across developer pages */
+/* Keep developer page wrappers transparent */
 .dashboard-layout,
 .dashboard-topnav-layout,
 .main-content {
@@ -2635,10 +2628,17 @@ body {
 
 @media (max-width: 760px) {
     body {
-        background-size: 450px auto;
+        background-size: auto, 450px auto;
         background-attachment: scroll;
     }
 }
+
+
+
+
+
+
+
 
 
 
