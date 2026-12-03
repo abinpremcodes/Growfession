@@ -84,13 +84,29 @@ def mentor_dashboard(request):
 
 @login_required
 def project_list(request):
-    projects = Project.objects.filter(user=request.user)
-
+    projects = Project.objects.filter(user=request.user).order_by("created_at", "id")
     return render(
         request,
         "dashboard/project_list.html",
         {"projects": projects}
     )
+
+
+@login_required
+def project_detail(request, project_id):
+    project = get_object_or_404(
+        Project,
+        id=project_id,
+        user=request.user
+    )
+
+    return render(
+        request,
+        "dashboard/project_detail.html",
+        {"project": project}
+    )
+
+
 
 
 @login_required

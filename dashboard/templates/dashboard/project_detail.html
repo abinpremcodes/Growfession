@@ -1,0 +1,206 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ project.title }} | Growfession</title>
+
+    <link rel="stylesheet" href="{% static 'dashboard/css/developer_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/toast.css' %}">
+</head>
+
+<body class="project-list-page">
+
+    {% include 'includes/_toast_messages.html' %}
+
+    <div class="dashboard-layout dashboard-topnav-layout">
+
+        <!-- TOP NAVIGATION -->
+        <header class="app-header">
+
+            <a href="{% url 'developer_dashboard' %}" class="app-brand">
+                <h2>Growfession<span>.</span></h2>
+                <p>Developer Platform</p>
+            </a>
+
+            <nav class="app-nav">
+                <a href="{% url 'developer_dashboard' %}">Dashboard</a>
+                <a href="{% url 'project_list' %}" class="active">My Projects</a>
+                <a href="{% url 'task_list' %}">My Tasks</a>
+                <a href="{% url 'learning_goal_list' %}">Learning Goals</a>
+            </nav>
+
+            <div class="app-user-profile">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div class="user-details">
+                    <strong>{{ request.user.username }}</strong>
+                    <span>Developer</span>
+                </div>
+            </div>
+
+            <details class="mobile-nav">
+                <summary aria-label="Open navigation menu">☰</summary>
+
+                <nav class="mobile-nav-panel">
+                    <a href="{% url 'developer_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'project_list' %}" class="active">My Projects</a>
+                    <a href="{% url 'task_list' %}">My Tasks</a>
+                    <a href="{% url 'learning_goal_list' %}">Learning Goals</a>
+                </nav>
+            </details>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="topbar-label">DEVELOPER WORKSPACE</p>
+                    <h3>Project Details</h3>
+                </div>
+            </header>
+
+            <!-- PROJECT HERO -->
+            <section class="project-hero">
+
+                <div>
+                    <p class="section-label">YOUR PORTFOLIO</p>
+
+                    <h1>{{ project.title }}</h1>
+
+                    <p>
+                        Explore the details, technologies and progress
+                        behind this project.
+                    </p>
+                </div>
+
+                <a href="{% url 'project_list' %}" class="add-project-btn">
+                    ← Back to Projects
+                </a>
+
+            </section>
+
+            <!-- PROJECT INFORMATION -->
+            <section class="content-section">
+
+                <article class="project-card">
+
+                    <div class="project-card-top">
+
+                        <span class="project-number">
+                            PROJECT DETAILS
+                        </span>
+
+                        <span class="project-status status-{{ project.status|lower }}">
+                            {{ project.get_status_display }}
+                        </span>
+
+                    </div>
+
+                    <h3>{{ project.title }}</h3>
+
+                    <div class="project-tech-section">
+
+                        <span class="project-detail-label">
+                            DESCRIPTION
+                        </span>
+
+                        <p class="project-description">
+                            {{ project.description|linebreaksbr }}
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech-section">
+
+                        <span class="project-detail-label">
+                            TECHNOLOGIES USED
+                        </span>
+
+                        <div class="project-tech-list">
+                            <span class="tech-tag">
+                                {{ project.tech_stack }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="project-tech-section">
+
+                        <span class="project-detail-label">
+                            PROJECT TIMELINE
+                        </span>
+
+                        <p>
+                            Created:
+                            {{ project.created_at|date:"d M Y" }}
+                        </p>
+
+                        <p>
+                            Last Updated:
+                            {{ project.updated_at|date:"d M Y" }}
+                        </p>
+
+                    </div>
+
+                    <div class="project-card-links">
+
+                        {% if project.live_url %}
+                            <a href="{{ project.live_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Live Preview ↗
+                            </a>
+                        {% endif %}
+
+                        {% if project.github_url %}
+                            <a href="{{ project.github_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                GitHub Repository ↗
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="project-card-actions">
+
+                        <a href="{% url 'project_edit' project.id %}"
+                           class="edit-project-btn">
+                            Edit Project
+                        </a>
+
+                        <a href="{% url 'project_list' %}"
+                           class="edit-project-btn">
+                            Back to Projects
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>
+                    Growfession © 2026. Build your future, one step at a time.
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{% static 'dashboard/js/toast.js' %}" defer></script>
+
+</body>
+</html>

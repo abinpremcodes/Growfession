@@ -207,29 +207,33 @@
 
 
                             <!-- PROJECT ACTIONS -->
-                            <div class="project-card-actions">
+<div class="project-card-actions">
 
-                                <a href="{% url 'project_edit' project.id %}"
-                                   class="edit-project-btn">
-                                    Edit Project
-                                </a>
+    <a href="{% url 'project_detail' project.id %}"
+       class="edit-project-btn">
+        View Details
+    </a>
 
-                                <form method="POST"
-                                      action="{% url 'project_delete' project.id %}"
-                                      class="delete-project-form">
+    <a href="{% url 'project_edit' project.id %}"
+       class="edit-project-btn">
+        Edit Project
+    </a>
 
-                                    {% csrf_token %}
+    <form method="POST"
+          action="{% url 'project_delete' project.id %}"
+          class="delete-project-form">
 
-                                    <button type="button"
-                                            class="delete-project-btn delete-project-trigger">
-                                        Delete Project
-                                    </button>
+        {% csrf_token %}
 
-                                </form>
+        <button type="button"
+                class="delete-project-btn delete-project-trigger">
+            Delete Project
+        </button>
 
-                            </div>
+    </form>
 
-                        </article>
+</div>
+</article>
 
                     {% empty %}
 

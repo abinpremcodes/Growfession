@@ -24,6 +24,7 @@ urlpatterns = [
     path("learning-goals/create/",views.learning_goal_create, name="learning_goal_create"),
     path("learning-goals/<int:goal_id>/edit/", views.learning_goal_edit, name="learning_goal_edit"),
     path("learning-goals/<int:goal_id>/delete/", views.learning_goal_delete, name="learning_goal_delete"),
+    path("projects/<int:project_id>/", views.project_detail, name="project_detail"),
 
 
         

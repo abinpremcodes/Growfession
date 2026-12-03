@@ -806,14 +806,20 @@ body {
 }
 
 .project-card {
-    background: #EDF7F2;
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid #DCEAE2;
+    border-radius: 18px;
     padding: 26px;
     min-width: 0;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 6px 20px rgba(25, 65, 52, 0.06);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(25, 65, 52, 0.12);
 }
 
 .project-card:hover {
@@ -1046,116 +1052,41 @@ body {
 
 
 
+
 /* ==================================
-   EDIT PROJECT BUTTON
+   PROJECT CARD ACTION BUTTONS
 ================================== */
 
 .project-card-actions {
     display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    align-items: stretch;
+    gap: 10px;
     margin-top: 22px;
     padding-top: 18px;
     border-top: 1px solid var(--border);
 }
 
-.edit-project-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 11px 20px;
-
-    background: var(--primary-dark);
-    color: white;
-
-    border: 1px solid var(--primary-dark);
-    border-radius: 9px;
-
-    text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-
-    transition: background 0.2s ease,
-                transform 0.2s ease,
-                box-shadow 0.2s ease;
-}
-
-.edit-project-btn:hover {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: white;
-
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(18, 60, 53, 0.15);
-}
-
-.edit-project-btn:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-}
-
-/* Mobile responsiveness */
-
-@media (max-width: 700px) {
-    .project-card-actions {
-        width: 100%;
-    }
-
-    .edit-project-btn {
-        width: 100%;
-        min-height: 44px;
-    }
-}
-
-/* PROJECT CARD ACTION BUTTONS */
-
-.project-card-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-}
-
-.project-card-actions form {
-    margin: 0;
+.project-card-actions > a,
+.project-card-actions > form {
     flex: 1;
+    min-width: 0;
+    margin: 0;
 }
 
 .project-card-actions .edit-project-btn,
-.project-card-actions .edit-project-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 11px 20px;
-    background: var(--primary-dark);
-    color: white;
-    border: 1px solid var(--primary-dark);
-    border-radius: 9px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
 .project-card-actions .delete-project-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 36px;
-    padding: 8px 12px;
-    background: #FCE8E8;
-    color: #A83232;
-    border: 1px solid #F3CCCC;
-    border-radius: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 9px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
+    text-align: center;
+    text-decoration: none;
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -1168,6 +1099,7 @@ body {
 
 .project-card-actions .edit-project-btn:hover {
     background: var(--primary);
+    border-color: var(--primary);
     transform: translateY(-2px);
 }
 
@@ -1189,24 +1121,19 @@ body {
     outline-offset: 3px;
 }
 
-/* Mobile responsive buttons */
-
-@media (max-width: 480px) {
+/* Mobile */
+@media (max-width: 600px) {
     .project-card-actions {
         flex-direction: column;
-        align-items: stretch;
     }
 
-     .project-card-actions form {
-    margin: 0;
-    flex: 0 0 auto;
-}
-
-    .project-card-actions .edit-project-btn,
-    .project-card-actions .delete-project-btn {
-        min-height: 46px;
+    .project-card-actions > a,
+    .project-card-actions > form {
+        width: 100%;
+        flex: none;
     }
 }
+
 
 
 /* ==================================
