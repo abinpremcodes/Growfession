@@ -46,6 +46,10 @@
                     Learning Goals
                 </a>
 
+                <a href="{% url 'developer_profile' %}">
+                    My Profile
+                </a>
+
             </nav>
 
             <!-- User Profile -->
@@ -85,12 +89,15 @@
                         Learning Goals
                     </a>
 
+                    <a href="{% url 'developer_profile' %}">
+                        My Profile
+                    </a>
+
                 </nav>
 
             </details>
 
         </header>
-
 
         <!-- MAIN CONTENT -->
         <main class="main-content">
@@ -103,7 +110,6 @@
                 </div>
 
             </header>
-
 
             <!-- PROJECT HERO -->
             <section class="project-hero">
@@ -124,7 +130,6 @@
 
             </section>
 
-
             <!-- ALL PROJECTS -->
             <section class="content-section">
 
@@ -140,7 +145,6 @@
                     </span>
 
                 </div>
-
 
                 <div class="project-grid">
 
@@ -160,13 +164,11 @@
 
                             </div>
 
-
                             <h3>{{ project.title }}</h3>
 
                             <p class="project-description">
                                 {{ project.description }}
                             </p>
-
 
                             <!-- TECHNOLOGIES -->
                             <div class="project-tech-section">
@@ -182,7 +184,6 @@
                                 </div>
 
                             </div>
-
 
                             <!-- PROJECT LINKS -->
                             <div class="project-card-links">
@@ -205,35 +206,35 @@
 
                             </div>
 
-
                             <!-- PROJECT ACTIONS -->
-<div class="project-card-actions">
+                            <div class="project-card-actions">
 
-    <a href="{% url 'project_detail' project.id %}"
-       class="edit-project-btn">
-        View Details
-    </a>
+                                <a href="{% url 'project_detail' project.id %}"
+                                   class="edit-project-btn">
+                                    View Details
+                                </a>
 
-    <a href="{% url 'project_edit' project.id %}"
-       class="edit-project-btn">
-        Edit Project
-    </a>
+                                <a href="{% url 'project_edit' project.id %}"
+                                   class="edit-project-btn">
+                                    Edit Project
+                                </a>
 
-    <form method="POST"
-          action="{% url 'project_delete' project.id %}"
-          class="delete-project-form">
+                                <form method="POST"
+                                      action="{% url 'project_delete' project.id %}"
+                                      class="delete-project-form">
 
-        {% csrf_token %}
+                                    {% csrf_token %}
 
-        <button type="button"
-                class="delete-project-btn delete-project-trigger">
-            Delete Project
-        </button>
+                                    <button type="button"
+                                            class="delete-project-btn delete-project-trigger">
+                                        Delete Project
+                                    </button>
 
-    </form>
+                                </form>
 
-</div>
-</article>
+                            </div>
+
+                        </article>
 
                     {% empty %}
 
@@ -262,7 +263,6 @@
 
             </section>
 
-
             <!-- FOOTER -->
             <footer class="dashboard-footer">
                 <p>
@@ -273,7 +273,6 @@
         </main>
 
     </div>
-
 
     <!-- DELETE CONFIRMATION MODAL -->
     <div class="delete-modal-overlay"
@@ -319,7 +318,6 @@
         </div>
 
     </div>
-
 
     <!-- JAVASCRIPT -->
     <script src="{% static 'dashboard/js/modal.js' %}" defer></script>

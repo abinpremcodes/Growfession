@@ -17,51 +17,17 @@
 
     {% include 'includes/_toast_messages.html' %}
 
-    
-<div class="dashboard-layout dashboard-topnav-layout">
+    <div class="dashboard-layout dashboard-topnav-layout">
 
-    <!-- Modern Top Navigation -->
-    <header class="app-header">
+        <!-- Modern Top Navigation -->
+        <header class="app-header">
 
-        <a href="{% url 'developer_dashboard' %}" class="app-brand">
-            <h2>Growfession<span>.</span></h2>
-            <p>Developer Platform</p>
-        </a>
-
-        <nav class="app-nav">
-            <a href="{% url 'developer_dashboard' %}" class="active">
-                Dashboard
+            <a href="{% url 'developer_dashboard' %}" class="app-brand">
+                <h2>Growfession<span>.</span></h2>
+                <p>Developer Platform</p>
             </a>
 
-            <a href="{% url 'project_list' %}">
-                My Projects
-            </a>
-
-            <a href="{% url 'task_list' %}">
-                My Tasks
-            </a>
-
-            <a href="{% url 'learning_goal_list' %}">
-                Learning Goals
-            </a>
-        </nav>
-
-        <div class="app-user-profile">
-            <div class="user-avatar">
-                {{ request.user.username|first|upper }}
-            </div>
-
-            <div class="user-details">
-                <strong>{{ request.user.username }}</strong>
-                <span>Developer</span>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <details class="mobile-nav">
-            <summary aria-label="Open navigation menu">☰</summary>
-
-            <nav class="mobile-nav-panel">
+            <nav class="app-nav">
                 <a href="{% url 'developer_dashboard' %}" class="active">
                     Dashboard
                 </a>
@@ -77,21 +43,61 @@
                 <a href="{% url 'learning_goal_list' %}">
                     Learning Goals
                 </a>
+
+                <a href="{% url 'developer_profile' %}">
+                    My Profile
+                </a>
             </nav>
-        </details>
 
-    </header>
+            <div class="app-user-profile">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
 
-    <!-- Main Content -->
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <p class="topbar-label">DEVELOPER WORKSPACE</p>
-                <h3>Dashboard</h3>
+                <div class="user-details">
+                    <strong>{{ request.user.username }}</strong>
+                    <span>Developer</span>
+                </div>
             </div>
+
+            <!-- Mobile Menu -->
+            <details class="mobile-nav">
+                <summary aria-label="Open navigation menu">☰</summary>
+
+                <nav class="mobile-nav-panel">
+                    <a href="{% url 'developer_dashboard' %}" class="active">
+                        Dashboard
+                    </a>
+
+                    <a href="{% url 'project_list' %}">
+                        My Projects
+                    </a>
+
+                    <a href="{% url 'task_list' %}">
+                        My Tasks
+                    </a>
+
+                    <a href="{% url 'learning_goal_list' %}">
+                        Learning Goals
+                    </a>
+
+                    <a href="{% url 'developer_profile' %}">
+                        My Profile
+                    </a>
+                </nav>
+            </details>
+
         </header>
 
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="topbar-label">DEVELOPER WORKSPACE</p>
+                    <h3>Dashboard</h3>
+                </div>
+            </header>
 
             <!-- Welcome Section -->
             <section class="welcome-section">
@@ -113,7 +119,6 @@
 
             </section>
 
-
             <!-- Dashboard Statistics -->
             <section class="content-section">
 
@@ -130,7 +135,6 @@
 
                 </div>
 
-
                 <div class="stats-grid">
 
                     <!-- Total Projects -->
@@ -145,7 +149,6 @@
 
                     </div>
 
-
                     <!-- Total Tasks -->
                     <div class="stat-card">
 
@@ -158,7 +161,6 @@
 
                     </div>
 
-
                     <!-- Completed Tasks -->
                     <div class="stat-card">
 
@@ -170,7 +172,6 @@
                         </div>
 
                     </div>
-
 
                     <!-- Learning Goals -->
                     <div class="stat-card">
@@ -188,7 +189,6 @@
 
             </section>
 
-
             <!-- Developer Hub -->
             <section class="content-section">
 
@@ -204,7 +204,6 @@
                     </div>
 
                 </div>
-
 
                 <div class="feature-grid">
 
@@ -226,7 +225,6 @@
 
                     </a>
 
-
                     <!-- Tasks -->
                     <a href="{% url 'task_list' %}" class="feature-card">
 
@@ -244,7 +242,6 @@
                         <span>View Tasks →</span>
 
                     </a>
-
 
                     <!-- Learning Goals -->
                     <a href="{% url 'learning_goal_list' %}" class="feature-card">
@@ -268,7 +265,6 @@
 
             </section>
 
-
             <!-- Recent Projects -->
             <section class="content-section">
 
@@ -288,7 +284,6 @@
                     </a>
 
                 </div>
-
 
                 <div class="dashboard-list">
 
@@ -336,7 +331,6 @@
 
             </section>
 
-
             <!-- Upcoming Tasks -->
             <section class="content-section">
 
@@ -356,7 +350,6 @@
                     </a>
 
                 </div>
-
 
                 <div class="dashboard-list">
 
@@ -409,7 +402,6 @@
 
             </section>
 
-
             <!-- Learning Progress -->
             <section class="content-section">
 
@@ -429,7 +421,6 @@
                     </a>
 
                 </div>
-
 
                 <div class="dashboard-list">
 
@@ -484,7 +475,6 @@
 
             </section>
 
-
             <!-- Recent Activity -->
             <section class="content-section">
 
@@ -501,7 +491,6 @@
                     </div>
 
                 </div>
-
 
                 <div class="dashboard-list">
 
@@ -548,7 +537,6 @@
 
             </section>
 
-
             <!-- Career Opportunities -->
             <section class="content-section">
 
@@ -565,7 +553,6 @@
                     </div>
 
                 </div>
-
 
                 <div class="feature-grid">
 
@@ -587,7 +574,6 @@
 
                     </a>
 
-
                     <!-- Applications -->
                     <a href="#" class="feature-card">
 
@@ -605,7 +591,6 @@
                         <span>View Applications →</span>
 
                     </a>
-
 
                     <!-- GitHub -->
                     <a href="#" class="feature-card">
@@ -628,7 +613,6 @@
                 </div>
 
             </section>
-
 
             <!-- Footer -->
             <footer class="dashboard-footer">
