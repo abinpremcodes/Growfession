@@ -27,22 +27,32 @@
                 <p>Developer Platform</p>
             </a>
 
+            <!-- Desktop Navigation -->
             <nav class="app-nav">
                 <a href="{% url 'developer_dashboard' %}">Dashboard</a>
                 <a href="{% url 'project_list' %}">My Projects</a>
                 <a href="{% url 'task_list' %}">My Tasks</a>
                 <a href="{% url 'learning_goal_list' %}" class="active">Learning Goals</a>
+                <a href="{% url 'developer_profile' %}">My Profile</a>
             </nav>
 
+            <!-- User Profile -->
             <div class="app-user-profile">
+
                 <div class="user-avatar">
                     {{ request.user.username|first|upper }}
                 </div>
-                <span>{{ request.user.username }}</span>
+
+                <div class="user-details">
+                    <strong>{{ request.user.username }}</strong>
+                    <span>Developer</span>
+                </div>
+
             </div>
 
             <!-- Mobile Navigation -->
             <details class="mobile-nav">
+
                 <summary>
                     <span class="mobile-nav-icon">☰</span>
                 </summary>
@@ -52,7 +62,9 @@
                     <a href="{% url 'project_list' %}">My Projects</a>
                     <a href="{% url 'task_list' %}">My Tasks</a>
                     <a href="{% url 'learning_goal_list' %}" class="active">Learning Goals</a>
+                    <a href="{% url 'developer_profile' %}">My Profile</a>
                 </nav>
+
             </details>
 
         </header>
