@@ -27,28 +27,13 @@
                 <p>Developer Platform</p>
             </a>
 
-            <!-- Desktop Navigation -->
             <nav class="app-nav">
-
-                <a href="{% url 'developer_dashboard' %}">
-                    Dashboard
-                </a>
-
-                <a href="{% url 'project_list' %}">
-                    My Projects
-                </a>
-
-                <a href="{% url 'task_list' %}" class="active">
-                    My Tasks
-                </a>
-
-                <a href="{% url 'learning_goal_list' %}">
-                    Learning Goals
-                </a>
-
+                <a href="{% url 'developer_dashboard' %}">Dashboard</a>
+                <a href="{% url 'project_list' %}">My Projects</a>
+                <a href="{% url 'task_list' %}" class="active">My Tasks</a>
+                <a href="{% url 'learning_goal_list' %}">Learning Goals</a>
             </nav>
 
-            <!-- User Profile -->
             <div class="app-user-profile">
 
                 <div class="user-avatar">
@@ -62,29 +47,15 @@
 
             </div>
 
-            <!-- Mobile Navigation -->
             <details class="mobile-nav">
 
                 <summary aria-label="Open navigation menu">☰</summary>
 
                 <nav class="mobile-nav-panel">
-
-                    <a href="{% url 'developer_dashboard' %}">
-                        Dashboard
-                    </a>
-
-                    <a href="{% url 'project_list' %}">
-                        My Projects
-                    </a>
-
-                    <a href="{% url 'task_list' %}" class="active">
-                        My Tasks
-                    </a>
-
-                    <a href="{% url 'learning_goal_list' %}">
-                        Learning Goals
-                    </a>
-
+                    <a href="{% url 'developer_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'project_list' %}">My Projects</a>
+                    <a href="{% url 'task_list' %}" class="active">My Tasks</a>
+                    <a href="{% url 'learning_goal_list' %}">Learning Goals</a>
                 </nav>
 
             </details>
@@ -96,12 +67,10 @@
         <main class="main-content">
 
             <header class="topbar">
-
                 <div>
                     <p class="topbar-label">DEVELOPER WORKSPACE</p>
                     <h3>My Tasks</h3>
                 </div>
-
             </header>
 
 
@@ -136,18 +105,64 @@
                         <h2>All Tasks</h2>
                     </div>
 
-                    <span class="project-count">
+                    <span class="project-count" id="taskCount">
                         {{ tasks|length }} Tasks
                     </span>
 
                 </div>
 
 
-                <div class="project-grid">
+                <!-- LIVE TASK FILTERS -->
+                <div class="task-filter-form">
+
+                    <div class="task-filter-group">
+
+                        <label for="status">Filter by Status</label>
+
+                        <select name="status" id="status">
+
+                            <option value="">All Statuses</option>
+
+                            {% for value, label in status_choices %}
+                                <option value="{{ value }}">
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="task-filter-group">
+
+                        <label for="priority">Filter by Priority</label>
+
+                        <select name="priority" id="priority">
+
+                            <option value="">All Priorities</option>
+
+                            {% for value, label in priority_choices %}
+                                <option value="{{ value }}">
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TASK CARDS -->
+                <div class="project-grid" id="taskGrid">
 
                     {% for task in tasks %}
 
-                        <article class="project-card task-card">
+                        <article class="project-card task-card"
+                                 data-status="{{ task.status }}"
+                                 data-priority="{{ task.priority }}">
 
                             <div class="project-card-top">
 
@@ -165,11 +180,13 @@
                             <h3>{{ task.title }}</h3>
 
                             <p class="project-description">
+
                                 {% if task.description %}
                                     {{ task.description }}
                                 {% else %}
                                     No description added.
                                 {% endif %}
+
                             </p>
 
 
@@ -192,11 +209,13 @@
                                     </span>
 
                                     <span class="task-due-date">
+
                                         {% if task.due_date %}
                                             {{ task.due_date|date:"d M Y" }}
                                         {% else %}
                                             No deadline
                                         {% endif %}
+
                                     </span>
                                 </div>
 
@@ -251,6 +270,23 @@
 
                     {% endfor %}
 
+
+                    <!-- NO FILTER RESULTS MESSAGE -->
+                    <div class="project-empty-state"
+                         id="noFilteredTasks"
+                         style="display: none;">
+
+                        <div class="empty-project-icon">01</div>
+
+                        <h3>No matching tasks found.</h3>
+
+                        <p>
+                            No tasks match your selected filters.
+                            Try selecting different status or priority options.
+                        </p>
+
+                    </div>
+
                 </div>
 
             </section>
@@ -258,9 +294,11 @@
 
             <!-- FOOTER -->
             <footer class="dashboard-footer">
+
                 <p>
                     Growfession © 2026. Build your future, one step at a time.
                 </p>
+
             </footer>
 
         </main>
@@ -317,6 +355,60 @@
     <!-- JAVASCRIPT -->
     <script src="{% static 'dashboard/js/modal.js' %}" defer></script>
     <script src="{% static 'dashboard/js/toast.js' %}" defer></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const statusFilter = document.getElementById("status");
+        const priorityFilter = document.getElementById("priority");
+
+        const taskCards = document.querySelectorAll(".task-card");
+
+        const taskCount = document.getElementById("taskCount");
+        const noFilteredTasks = document.getElementById("noFilteredTasks");
+
+        function filterTasks() {
+
+            const selectedStatus = statusFilter.value;
+            const selectedPriority = priorityFilter.value;
+
+            let visibleCount = 0;
+
+            taskCards.forEach(function (card) {
+
+                const taskStatus = card.dataset.status;
+                const taskPriority = card.dataset.priority;
+
+                const matchesStatus =
+                    !selectedStatus || taskStatus === selectedStatus;
+
+                const matchesPriority =
+                    !selectedPriority || taskPriority === selectedPriority;
+
+                const isVisible = matchesStatus && matchesPriority;
+
+                card.style.display = isVisible ? "" : "none";
+
+                if (isVisible) {
+                    visibleCount++;
+                }
+
+            });
+
+            taskCount.textContent = visibleCount + " Tasks";
+
+            noFilteredTasks.style.display =
+                taskCards.length > 0 && visibleCount === 0
+                    ? "block"
+                    : "none";
+
+        }
+
+        statusFilter.addEventListener("change", filterTasks);
+        priorityFilter.addEventListener("change", filterTasks);
+
+    });
+    </script>
 
 </body>
 </html>

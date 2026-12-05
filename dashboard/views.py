@@ -199,6 +199,7 @@ def project_delete(request, project_id):
 
 # TASK VIEWS
 
+
 @login_required
 def task_list(request):
     tasks = Task.objects.filter(user=request.user)
@@ -206,7 +207,11 @@ def task_list(request):
     return render(
         request,
         "dashboard/task_list.html",
-        {"tasks": tasks}
+        {
+            "tasks": tasks,
+            "status_choices": Task.Status.choices,
+            "priority_choices": Task.Priority.choices,
+        }
     )
 
 
