@@ -30,6 +30,7 @@
                 <a href="{% url 'project_list' %}" class="active">My Projects</a>
                 <a href="{% url 'task_list' %}">My Tasks</a>
                 <a href="{% url 'learning_goal_list' %}">Learning Goals</a>
+                <a href="{% url 'developer_profile' %}">My Profile</a>
             </nav>
 
             <div class="app-user-profile">
@@ -50,6 +51,7 @@
                     <a href="{% url 'project_list' %}" class="active">My Projects</a>
                     <a href="{% url 'task_list' %}">My Tasks</a>
                     <a href="{% url 'learning_goal_list' %}">Learning Goals</a>
+                    <a href="{% url 'developer_profile' %}">My Profile</a>
                 </nav>
             </details>
 
@@ -69,77 +71,82 @@
                 </a>
             </header>
 
-            <!-- Project Form Section -->
-            <section class="content-section">
+           
+<!-- Project Hero Section -->
+<section class="project-hero">
 
-                <div class="section-heading">
-                    <div>
-                        <p class="section-label">SHOWCASE YOUR WORK</p>
+    <div>
+        <p class="section-label">SHOWCASE YOUR WORK</p>
 
-                        <h2>
-                            {% if project %}
-                                Edit Your Project
-                            {% else %}
-                                Add a New Project
-                            {% endif %}
-                        </h2>
+        <h1>
+            {% if project %}
+                Edit Your Project.
+            {% else %}
+                Add a New Project.
+            {% endif %}
+        </h1>
 
-                        <p class="section-description">
-                            {% if project %}
-                                Update your project details and keep your portfolio current.
-                            {% else %}
-                                Tell us about something you've built.
-                                Every project is another step in your journey.
-                            {% endif %}
-                        </p>
-                    </div>
-                </div>
+        <p>
+            {% if project %}
+                Update your project details and keep your portfolio current.
+            {% else %}
+                Tell us about something you've built.
+                Every project is another step in your journey.
+            {% endif %}
+        </p>
+    </div>
 
-                <div class="project-form-card">
+</section>
 
-                    <div class="project-form-header">
-                        <div>
-                            <span class="project-form-icon">01</span>
+<!-- Project Form Section -->
+<section class="content-section">
 
-                            <h3>Project Information</h3>
+    <div class="project-form-card">
 
-                            <p>
-                                {% if project %}
-                                    Make the changes you need below.
-                                {% else %}
-                                    Fill in the details of your project below.
-                                {% endif %}
-                            </p>
-                        </div>
-                    </div>
+        <div class="project-form-header">
+            <div>
+                <span class="project-form-icon">01</span>
 
-                    <form method="POST" class="project-form">
+                <h3>Project Information</h3>
 
-                        {% csrf_token %}
+                <p>
+                    {% if project %}
+                        Make the changes you need below.
+                    {% else %}
+                        Fill in the details of your project below.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
 
-                        {{ form.as_p }}
+        <form method="POST" class="project-form">
 
-                        <div class="project-form-actions">
+            {% csrf_token %}
 
-                            <button type="submit" class="project-submit-btn">
-                                {% if project %}
-                                    Save Changes
-                                {% else %}
-                                    Save Project
-                                {% endif %}
-                            </button>
+            {{ form.as_p }}
 
-                            <a href="{% url 'project_list' %}" class="project-cancel-btn">
-                                Cancel
-                            </a>
+            <div class="project-form-actions">
 
-                        </div>
+                <button type="submit" class="project-submit-btn">
+                    {% if project %}
+                        Save Changes
+                    {% else %}
+                        Save Project
+                    {% endif %}
+                </button>
 
-                    </form>
+                <a href="{% url 'project_list' %}" class="project-cancel-btn">
+                    Cancel
+                </a>
 
-                </div>
+            </div>
 
-            </section>
+        </form>
+
+    </div>
+
+</section>
+
 
             <footer class="dashboard-footer">
                 <p>Growfession © 2026. Build your future, one step at a time.</p>

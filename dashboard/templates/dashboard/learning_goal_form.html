@@ -34,6 +34,7 @@
                 <a href="{% url 'project_list' %}">My Projects</a>
                 <a href="{% url 'task_list' %}">My Tasks</a>
                 <a href="{% url 'learning_goal_list' %}" class="active">Learning Goals</a>
+                <a href="{% url 'developer_profile' %}">My Profile</a>
             </nav>
 
             <div class="app-user-profile">
@@ -54,6 +55,7 @@
                     <a href="{% url 'project_list' %}">My Projects</a>
                     <a href="{% url 'task_list' %}">My Tasks</a>
                     <a href="{% url 'learning_goal_list' %}" class="active">Learning Goals</a>
+                    <a href="{% url 'developer_profile' %}">My Profile</a>
                 </nav>
             </details>
 
@@ -69,6 +71,10 @@
                     <p class="topbar-label">DEVELOPER WORKSPACE</p>
                     <h3>Learning Goals</h3>
                 </div>
+
+                <a href="{% url 'learning_goal_list' %}" class="back-dashboard-btn">
+                    Back to Goals
+                </a>
 
             </header>
 
@@ -91,10 +97,6 @@
                         to becoming a better developer.
                     </p>
                 </div>
-
-                <a href="{% url 'learning_goal_list' %}" class="cancel-project-btn">
-                    Back to Goals
-                </a>
 
             </section>
 
