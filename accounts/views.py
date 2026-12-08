@@ -11,7 +11,6 @@ from .models import DeveloperProfile, User
 from dashboard.models import Project
 
 
-
 def register_view(request):
     if request.method == "POST":
         form = RegistrationForm(request.POST)
@@ -32,7 +31,6 @@ def register_view(request):
         "accounts/register.html",
         {"form": form},
     )
-
 
 
 def login_view(request):
@@ -78,8 +76,6 @@ def login_view(request):
     )
 
 
-
-
 @login_required
 def developer_profile_view(request):
 
@@ -90,6 +86,28 @@ def developer_profile_view(request):
 
     profile, created = DeveloperProfile.objects.get_or_create(
         user=request.user
+    )
+
+    # Calculate profile completion
+    completed_fields = [
+        profile.profile_picture,
+        profile.headline,
+        profile.bio,
+        profile.location,
+        profile.skills,
+        profile.education,
+        profile.experience,
+        profile.github_url,
+        profile.linkedin_url,
+        profile.portfolio_url,
+    ]
+
+    completed_count = sum(
+        bool(field) for field in completed_fields
+    )
+
+    profile_completion = int(
+        (completed_count / 10) * 100
     )
 
     if request.method == "POST":
@@ -115,9 +133,12 @@ def developer_profile_view(request):
     return render(
         request,
         "accounts/developer_profile.html",
-        {"form": form, "profile": profile},
+        {
+            "form": form,
+            "profile": profile,
+            "profile_completion": profile_completion,
+        },
     )
-
 
 
 def public_developer_profile_view(request, username):
@@ -140,6 +161,8 @@ def public_developer_profile_view(request, username):
         if skill.strip()
     ]
 
+    projects = Project.objects.filter(user=developer)
+
     return render(
         request,
         "accounts/public_developer_profile.html",
@@ -147,5 +170,6 @@ def public_developer_profile_view(request, username):
             "developer": developer,
             "profile": profile,
             "skills": skills,
+            "projects": projects,
         },
     )

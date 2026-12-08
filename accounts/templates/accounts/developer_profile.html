@@ -58,6 +58,94 @@
             transform: translateY(-2px);
         }
 
+        /* Profile Completion */
+
+        .profile-completion-card {
+            background: white;
+            padding: 25px 28px;
+            border-radius: 16px;
+            border: 1px solid #e8eeea;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            margin-bottom: 25px;
+        }
+
+        .completion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .completion-header h2 {
+            font-size: 19px;
+            color: #263b36;
+            margin: 0;
+        }
+
+        .completion-percentage {
+            font-size: 25px;
+            font-weight: 700;
+            color: #176b5b;
+        }
+
+        .completion-description {
+            color: #7b8984;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .completion-progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e9f0ec;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .completion-progress-fill {
+            height: 100%;
+            background: #176b5b;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .completion-checklist {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .completion-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: #7b8984;
+        }
+
+        .completion-item.completed {
+            color: #176b5b;
+            font-weight: 600;
+        }
+
+        .completion-icon {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .completion-success {
+            margin-top: 18px;
+            padding: 12px 15px;
+            background: #e5f2ed;
+            color: #176b5b;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
         .profile-form-card {
             background: white;
             padding: 32px;
@@ -205,6 +293,14 @@
                 padding: 22px 16px;
             }
 
+            .profile-completion-card {
+                padding: 21px 17px;
+            }
+
+            .completion-checklist {
+                grid-template-columns: 1fr;
+            }
+
             .back-dashboard-btn {
                 width: 100%;
             }
@@ -311,6 +407,118 @@
                     <a href="{% url 'developer_dashboard' %}" class="back-dashboard-btn">
                         ← Back to Dashboard
                     </a>
+
+                </div>
+
+                <!-- Profile Completion Card -->
+                <div class="profile-completion-card">
+
+                    <div class="completion-header">
+                        <h2>Profile Strength</h2>
+
+                        <span class="completion-percentage">
+                            {{ profile_completion }}%
+                        </span>
+                    </div>
+
+                    <p class="completion-description">
+                        Complete your developer profile to help recruiters
+                        understand your skills and professional background.
+                    </p>
+
+                    <div
+                        class="completion-progress-track"
+                        role="progressbar"
+                        aria-valuenow="{{ profile_completion }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-label="Profile completion"
+                    >
+                        <div
+                            class="completion-progress-fill"
+                            style="width: {{ profile_completion }}%;"
+                        ></div>
+                    </div>
+
+                    <div class="completion-checklist">
+
+                        <div class="completion-item {% if profile.profile_picture %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.profile_picture %}✓{% else %}○{% endif %}
+                            </span>
+                            Profile picture
+                        </div>
+
+                        <div class="completion-item {% if profile.headline %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.headline %}✓{% else %}○{% endif %}
+                            </span>
+                            Professional headline
+                        </div>
+
+                        <div class="completion-item {% if profile.bio %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.bio %}✓{% else %}○{% endif %}
+                            </span>
+                            About me
+                        </div>
+
+                        <div class="completion-item {% if profile.location %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.location %}✓{% else %}○{% endif %}
+                            </span>
+                            Location
+                        </div>
+
+                        <div class="completion-item {% if profile.skills %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.skills %}✓{% else %}○{% endif %}
+                            </span>
+                            Skills
+                        </div>
+
+                        <div class="completion-item {% if profile.education %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.education %}✓{% else %}○{% endif %}
+                            </span>
+                            Education
+                        </div>
+
+                        <div class="completion-item {% if profile.experience %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.experience %}✓{% else %}○{% endif %}
+                            </span>
+                            Experience
+                        </div>
+
+                        <div class="completion-item {% if profile.github_url %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.github_url %}✓{% else %}○{% endif %}
+                            </span>
+                            GitHub URL
+                        </div>
+
+                        <div class="completion-item {% if profile.linkedin_url %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.linkedin_url %}✓{% else %}○{% endif %}
+                            </span>
+                            LinkedIn URL
+                        </div>
+
+                        <div class="completion-item {% if profile.portfolio_url %}completed{% endif %}">
+                            <span class="completion-icon">
+                                {% if profile.portfolio_url %}✓{% else %}○{% endif %}
+                            </span>
+                            Portfolio URL
+                        </div>
+
+                    </div>
+
+                    {% if profile_completion == 100 %}
+                        <div class="completion-success">
+                            🎉 Excellent! Your developer profile is complete.
+                        </div>
+                    {% endif %}
 
                 </div>
 
