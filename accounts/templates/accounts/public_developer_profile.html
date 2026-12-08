@@ -110,6 +110,104 @@
             font-weight: 600;
         }
 
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .project-card {
+            border: 1px solid #e5ece8;
+            border-radius: 12px;
+            padding: 20px;
+            background: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(18, 60, 53, 0.08);
+        }
+
+        .project-card h3 {
+            color: #123c35;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            color: #596b64;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .project-tech {
+            margin-top: 15px;
+            color: #176b5b;
+            background: #e5f2ed;
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .project-status {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #f0f2f1;
+            color: #596b64;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .project-status.completed {
+            background: #e5f2ed;
+            color: #176b5b;
+        }
+
+        .project-status.in-progress {
+            background: #fff4dc;
+            color: #956500;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            background: #176b5b;
+            color: white;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .project-links a:hover {
+            background: #123c35;
+        }
+
+        .empty-projects {
+            padding: 22px;
+            border: 1px dashed #cbdad2;
+            border-radius: 10px;
+            color: #7b8984;
+            background: #fafcfb;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
         .social-links {
             display: flex;
             flex-wrap: wrap;
@@ -159,6 +257,10 @@
             .developer-name {
                 font-size: 23px;
             }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -205,18 +307,80 @@
             {% endif %}
 
             {% if skills %}
-    <div class="profile-section">
-        <h2>Skills</h2>
+                <div class="profile-section">
+                    <h2>Skills</h2>
 
-        <div class="skills-list">
-            {% for skill in skills %}
-                <span class="skill">
-                    {{ skill }}
-                </span>
-            {% endfor %}
-        </div>
-    </div>
-{% endif %}
+                    <div class="skills-list">
+                        {% for skill in skills %}
+                            <span class="skill">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Developer Projects -->
+            <div class="profile-section">
+                <h2>My Projects</h2>
+
+                {% if projects %}
+                    <div class="projects-grid">
+
+                        {% for project in projects %}
+                            <article class="project-card">
+
+                                <h3>{{ project.title }}</h3>
+
+                                <p class="project-description">
+                                    {{ project.description }}
+                                </p>
+
+                                {% if project.tech_stack %}
+                                    <span class="project-tech">
+                                        {{ project.tech_stack }}
+                                    </span>
+                                {% endif %}
+
+                                <div>
+                                    <span class="project-status
+                                        {% if project.status == 'COMPLETED' %}completed
+                                        {% elif project.status == 'IN_PROGRESS' %}in-progress
+                                        {% endif %}">
+                                        {{ project.get_status_display }}
+                                    </span>
+                                </div>
+
+                                {% if project.live_url or project.github_url %}
+                                    <div class="project-links">
+
+                                        {% if project.live_url %}
+                                            <a href="{{ project.live_url }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                Live Demo
+                                            </a>
+                                        {% endif %}
+
+                                        {% if project.github_url %}
+                                            <a href="{{ project.github_url }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                GitHub
+                                            </a>
+                                        {% endif %}
+
+                                    </div>
+                                {% endif %}
+
+                            </article>
+                        {% endfor %}
+
+                    </div>
+                {% else %}
+                    <div class="empty-projects">
+                        This developer hasn't added any projects to their portfolio yet.
+                    </div>
+                {% endif %}
+            </div>
 
             {% if profile.education %}
                 <div class="profile-section">

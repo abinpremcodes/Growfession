@@ -8,6 +8,8 @@ from django.http import HttpResponseForbidden
 
 from .forms import RegistrationForm, DeveloperProfileForm
 from .models import DeveloperProfile, User
+from dashboard.models import Project
+
 
 
 def register_view(request):
@@ -77,12 +79,13 @@ def login_view(request):
 
 
 
+
 @login_required
 def developer_profile_view(request):
 
     if request.user.role != "DEVELOPER":
         return HttpResponseForbidden(
-            "Only developer accounts can access this page."
+            "You are not allowed to access this page."
         )
 
     profile, created = DeveloperProfile.objects.get_or_create(
@@ -93,17 +96,15 @@ def developer_profile_view(request):
         form = DeveloperProfileForm(
             request.POST,
             request.FILES,
-            instance=profile
+            instance=profile,
         )
 
         if form.is_valid():
-            profile = form.save(commit=False)
-            profile.user = request.user
-            profile.save()
+            form.save()
 
             messages.success(
                 request,
-                "Your developer profile has been saved successfully!"
+                "Your profile has been updated successfully!"
             )
 
             return redirect("developer_profile")
@@ -116,6 +117,7 @@ def developer_profile_view(request):
         "accounts/developer_profile.html",
         {"form": form, "profile": profile},
     )
+
 
 
 def public_developer_profile_view(request, username):
