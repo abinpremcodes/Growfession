@@ -119,6 +119,62 @@
 
             </section>
 
+            <!-- Public Profile Sharing -->
+            <section class="content-section">
+
+                <div class="profile-sharing-card">
+
+                    <div>
+                        <p class="section-label">YOUR ONLINE PORTFOLIO</p>
+
+                        <h2>Share Your Developer Profile</h2>
+
+                        <p>
+                            Let recruiters and other developers discover
+                            your skills, experience, and projects.
+                        </p>
+
+                        {% if developer_profile.is_public %}
+
+                            <p class="profile-status">
+                                Your profile is public
+                            </p>
+
+                            <a
+                                href="{{ public_profile_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Public Profile
+                            </a>
+
+                            <button
+                                type="button"
+                                id="copyProfileLink"
+                                data-url="{{ public_profile_url }}"
+                            >
+                                Copy Profile Link
+                            </button>
+
+                        {% else %}
+
+                            <p>
+                                Your profile is private. Enable public
+                                visibility from My Profile to share it.
+                            </p>
+
+                            <a href="{% url 'developer_profile' %}">
+                                Update Profile Visibility
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </section>
+
             <!-- Dashboard Statistics -->
             <section class="content-section">
 
@@ -315,6 +371,7 @@
 
                         <div class="dashboard-empty-state">
                             <h3>No projects yet</h3>
+
                             <p>
                                 Your recent projects will appear here when you
                                 start adding your development work.
@@ -387,6 +444,7 @@
 
                         <div class="dashboard-empty-state">
                             <h3>You're all caught up!</h3>
+
                             <p>
                                 You don't have any unfinished tasks at the moment.
                             </p>
@@ -459,6 +517,7 @@
 
                         <div class="dashboard-empty-state">
                             <h3>No learning goals yet</h3>
+
                             <p>
                                 Set learning goals and track your progress
                                 as you develop new skills.
@@ -622,6 +681,27 @@
         </main>
 
     </div>
+
+    <!-- Copy Public Profile Link -->
+    <script>
+        const copyButton = document.getElementById("copyProfileLink");
+
+        if (copyButton) {
+            copyButton.addEventListener("click", async function () {
+                const profileUrl = this.dataset.url;
+
+                try {
+                    await navigator.clipboard.writeText(profileUrl);
+                    this.textContent = "Link Copied!";
+                } catch (error) {
+                    alert(
+                        "Unable to copy the link. Please copy it manually: " +
+                        profileUrl
+                    );
+                }
+            });
+        }
+    </script>
 
     <script src="{% static 'dashboard/js/toast.js' %}" defer></script>
 

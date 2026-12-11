@@ -2,14 +2,21 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.urls import reverse
 
 from .models import Project, Task, LearningGoal,Activity
 from .forms import ProjectForm, TaskForm, LearningGoalForm
+from accounts.models import DeveloperProfile
 
 
 
 @login_required
 def developer_dashboard(request):
+
+    # Get the developer's profile
+    developer_profile, created = DeveloperProfile.objects.get_or_create(
+        user=request.user
+    )
 
     # Dashboard statistics
     projects_count = Project.objects.filter(
@@ -51,6 +58,17 @@ def developer_dashboard(request):
         user=request.user
     ).order_by("-created_at")[:5]
 
+    # Generate public profile URL
+    public_profile_url = None
+
+    if developer_profile.is_public:
+        public_profile_url = request.build_absolute_uri(
+            reverse(
+                "public_developer_profile",
+                kwargs={"username": request.user.username}
+            )
+        )
+
     context = {
         "projects_count": projects_count,
         "tasks_count": tasks_count,
@@ -60,6 +78,8 @@ def developer_dashboard(request):
         "upcoming_tasks": upcoming_tasks,
         "learning_goals": learning_goals,
         "recent_activities": recent_activities,
+        "developer_profile": developer_profile,
+        "public_profile_url": public_profile_url,
     }
 
     return render(
