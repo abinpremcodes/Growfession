@@ -5,6 +5,8 @@ from django.contrib.auth import authenticate, login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
+import requests
+from urllib.parse import urlparse
 
 from .forms import RegistrationForm, DeveloperProfileForm
 from .models import DeveloperProfile, User
@@ -163,6 +165,48 @@ def public_developer_profile_view(request, username):
 
     projects = Project.objects.filter(user=developer)
 
+    # Fetch public GitHub repositories
+    github_repositories = []
+
+    if profile.github_url:
+        try:
+            parsed_url = urlparse(profile.github_url)
+
+            github_username = parsed_url.path.strip("/").split("/")[0]
+
+            if (
+                parsed_url.netloc.lower() in ["github.com", "www.github.com"]
+                and github_username
+                and len(github_username) <= 39
+                and github_username[0].isalnum()
+                and github_username[-1].isalnum()
+                and all(
+                    char.isalnum() or char == "-"
+                    for char in github_username
+                )
+            ):
+
+                response = requests.get(
+                    f"https://api.github.com/users/{github_username}/repos",
+                    params={
+                        "sort": "updated",
+                        "per_page": 6,
+                    },
+                    headers={
+                        "Accept": "application/vnd.github+json",
+                    },
+                    timeout=5,
+                )
+
+                if response.status_code == 200:
+                    data = response.json()
+
+                    if isinstance(data, list):
+                        github_repositories = data
+
+        except (requests.RequestException, ValueError):
+            pass
+
     return render(
         request,
         "accounts/public_developer_profile.html",
@@ -171,5 +215,6 @@ def public_developer_profile_view(request, username):
             "profile": profile,
             "skills": skills,
             "projects": projects,
+            "github_repositories": github_repositories,
         },
     )

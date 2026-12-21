@@ -184,6 +184,17 @@
             margin-top: 17px;
         }
 
+        /* GitHub Repository Statistics */
+        .github-repo-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 15px;
+            color: #596b64;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
         .project-links a {
             text-decoration: none;
             background: #176b5b;
@@ -381,6 +392,51 @@
                     </div>
                 {% endif %}
             </div>
+
+
+            <!-- GitHub Repositories -->
+{% if github_repositories %}
+    <div class="profile-section">
+        <h2>GitHub Repositories</h2>
+
+        <div class="projects-grid">
+
+            {% for repo in github_repositories %}
+                <article class="project-card">
+
+                    <h3>{{ repo.name }}</h3>
+
+                    <p class="project-description">
+                        {{ repo.description|default:"No description available." }}
+                    </p>
+
+                    {% if repo.language %}
+                        <span class="project-tech">
+                            {{ repo.language }}
+                        </span>
+                    {% endif %}
+
+                    <div class="github-repo-stats">
+                         <span>⭐ {{ repo.stargazers_count }} Stars</span>
+                        <span>🍴 {{ repo.forks_count }} Forks</span>
+                     </div>
+
+                    <div class="project-links">
+                        <a href="{{ repo.html_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View on GitHub
+                        </a>
+                    </div>
+
+                </article>
+            {% endfor %}
+
+        </div>
+    </div>
+{% endif %}
+
+
 
             {% if profile.education %}
                 <div class="profile-section">
