@@ -305,6 +305,25 @@
                 width: 100%;
             }
         }
+
+        /* Profile Logout Button */
+
+.profile-logout-button {
+    background: #ffffff;
+    color: #c0392b;
+    border: 1px solid #e2e8e4;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.profile-logout-button:hover {
+    background: #fff3f1;
+    border-color: #e8b7b0;
+}
     </style>
 </head>
 
@@ -347,15 +366,23 @@
             </nav>
 
             <div class="app-user-profile">
-                <div class="user-avatar">
-                    {{ request.user.username|first|upper }}
-                </div>
+    <div class="user-avatar">
+        {{ request.user.username|first|upper }}
+    </div>
 
-                <div class="user-details">
-                    <strong>{{ request.user.username }}</strong>
-                    <span>Developer</span>
-                </div>
-            </div>
+    <div class="user-details">
+        <strong>{{ request.user.username }}</strong>
+        <span>Developer</span>
+    </div>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+
+        <button type="submit" class="profile-logout-button">
+            Logout
+        </button>
+    </form>
+</div>
 
             <!-- Mobile Navigation -->
             <details class="mobile-nav">
