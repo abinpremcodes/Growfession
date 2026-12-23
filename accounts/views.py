@@ -218,3 +218,20 @@ def public_developer_profile_view(request, username):
             "github_repositories": github_repositories,
         },
     )
+
+
+def home_view(request):
+
+    if not request.user.is_authenticated:
+        return redirect("login")
+
+    if request.user.role == "DEVELOPER":
+        return redirect("developer_dashboard")
+
+    elif request.user.role == "RECRUITER":
+        return redirect("recruiter_dashboard")
+
+    elif request.user.role == "MENTOR":
+        return redirect("mentor_dashboard")
+
+    return redirect("login")
