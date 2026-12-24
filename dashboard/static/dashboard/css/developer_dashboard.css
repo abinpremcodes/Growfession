@@ -2722,3 +2722,69 @@ body {
         transform: none;
     }
 }
+
+
+
+/* =========================================
+   ACTIVITY HISTORY FILTERS
+========================================= */
+
+.activity-filter-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.activity-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    min-height: 42px;
+
+    border: 1px solid #e2e9e6;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #52635d;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.activity-filter-btn:hover {
+    border-color: #176b5b;
+    background: #f0f7f4;
+    color: #176b5b;
+    transform: translateY(-1px);
+}
+
+.activity-filter-btn.active {
+    background: #176b5b;
+    border-color: #176b5b;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(23, 107, 91, 0.16);
+}
+
+.activity-filter-btn:focus-visible {
+    outline: 3px solid rgba(23, 107, 91, 0.25);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .activity-filter-container {
+        gap: 8px;
+    }
+
+    .activity-filter-btn {
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+}
+

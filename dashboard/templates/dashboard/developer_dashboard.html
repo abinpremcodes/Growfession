@@ -539,18 +539,21 @@
 
                 <div class="section-heading">
 
-                    <div>
-                        <p class="section-label">YOUR DEVELOPER JOURNEY</p>
-                        <h2>Recent Activity</h2>
+    <div>
+        <p class="section-label">YOUR DEVELOPER JOURNEY</p>
+        <h2>Recent Activity</h2>
 
-                        <p class="section-description">
-                            A history of your latest projects, tasks,
-                            and learning achievements.
-                        </p>
-                    </div>
+        <p class="section-description">
+            A history of your latest projects, tasks,
+            and learning achievements.
+        </p>
+    </div>
 
-                </div>
+    <a href="{% url 'activity_history' %}" class="section-link">
+        View All Activities →
+    </a>
 
+</div>
                 <div class="dashboard-list">
 
                     {% for activity in recent_activities %}

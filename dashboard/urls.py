@@ -27,6 +27,10 @@ urlpatterns = [
     path("projects/<int:project_id>/", views.project_detail, name="project_detail"),
 
 
+    # Activity URLs
+    path("activities/", views.activity_history, name="activity_history"),
+
+
         
        
 

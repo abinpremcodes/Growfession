@@ -1,0 +1,228 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Activity History | Growfession</title>
+
+    <link rel="stylesheet" href="{% static 'dashboard/css/developer_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/toast.css' %}">
+</head>
+
+<body class="project-list-page">
+
+    {% include 'includes/_toast_messages.html' %}
+
+    <div class="dashboard-layout dashboard-topnav-layout">
+
+        <header class="app-header">
+
+            <a href="{% url 'developer_dashboard' %}" class="app-brand">
+                <h2>Growfession<span>.</span></h2>
+                <p>Developer Platform</p>
+            </a>
+
+            <nav class="app-nav">
+                <a href="{% url 'developer_dashboard' %}">Dashboard</a>
+                <a href="{% url 'project_list' %}">My Projects</a>
+                <a href="{% url 'task_list' %}">My Tasks</a>
+                <a href="{% url 'learning_goal_list' %}">Learning Goals</a>
+                <a href="{% url 'developer_profile' %}">My Profile</a>
+            </nav>
+
+        </header>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="topbar-label">DEVELOPER WORKSPACE</p>
+                    <h3>Activity History</h3>
+                </div>
+            </header>
+
+            <section class="project-hero">
+                <div>
+                    <p class="section-label">YOUR DEVELOPER JOURNEY</p>
+                    <h1>All Your Activities.</h1>
+                    <p>
+                        Keep track of your projects, tasks,
+                        and learning achievements.
+                    </p>
+                </div>
+            </section>
+
+            <section class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR HISTORY</p>
+                        <h2>All Activities</h2>
+                    </div>
+                </div>
+
+                <!-- Activity Filters -->
+                <div class="activity-filter-container">
+
+                    <button type="button"
+                            class="activity-filter-btn active"
+                            data-filter="all">
+                        All
+                    </button>
+
+                    <button type="button"
+                            class="activity-filter-btn"
+                            data-filter="project">
+                        Projects
+                    </button>
+
+                    <button type="button"
+                            class="activity-filter-btn"
+                            data-filter="task">
+                        Tasks
+                    </button>
+
+                    <button type="button"
+                            class="activity-filter-btn"
+                            data-filter="learning">
+                        Learning
+                    </button>
+
+                </div>
+
+                <!-- Activity List -->
+                <div class="dashboard-list">
+
+                    {% for activity in activities %}
+
+                        <div class="dashboard-list-item activity-item"
+                             data-type="{{ activity.activity_type }}">
+
+                            <div class="dashboard-list-content">
+
+                                <h3>{{ activity.description }}</h3>
+
+                                <p>
+                                    {{ activity.get_activity_type_display }}
+                                </p>
+
+                                <span class="dashboard-item-date">
+                                    {{ activity.created_at|date:"M d, Y" }}
+                                    at {{ activity.created_at|date:"h:i A" }}
+                                </span>
+
+                            </div>
+
+                            <span class="dashboard-item-status">
+                                Activity
+                            </span>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="dashboard-empty-state">
+                            <h3>No activities yet</h3>
+                            <p>Your activities will appear here.</p>
+                        </div>
+
+                    {% endfor %}
+
+                    <div class="dashboard-empty-state activity-no-results"
+                         style="display: none;">
+                        <h3>No matching activities</h3>
+                        <p>There are no activities in this category yet.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>Growfession © 2026. Build your future, one step at a time.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{% static 'dashboard/js/toast.js' %}" defer></script>
+
+    <!-- Instant Activity Filtering -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const filterButtons = document.querySelectorAll(
+                ".activity-filter-btn"
+            );
+
+            const activities = document.querySelectorAll(
+                ".activity-item"
+            );
+
+            const noResults = document.querySelector(
+                ".activity-no-results"
+            );
+
+            filterButtons.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const selectedFilter = this.dataset.filter;
+                    let visibleCount = 0;
+
+                    filterButtons.forEach(function (btn) {
+                        btn.classList.remove("active");
+                    });
+
+                    this.classList.add("active");
+
+                    activities.forEach(function (activity) {
+
+                        const activityType = activity.dataset.type;
+
+                        let showActivity = false;
+
+                        if (selectedFilter === "all") {
+                            showActivity = true;
+                        } else if (
+                            selectedFilter === "project" &&
+                            activityType.startsWith("PROJECT_")
+                        ) {
+                            showActivity = true;
+                        } else if (
+                            selectedFilter === "task" &&
+                            activityType.startsWith("TASK_")
+                        ) {
+                            showActivity = true;
+                        } else if (
+                            selectedFilter === "learning" &&
+                            activityType.startsWith("LEARNING_")
+                        ) {
+                            showActivity = true;
+                        }
+
+                        activity.style.display = showActivity ? "" : "none";
+
+                        if (showActivity) {
+                            visibleCount++;
+                        }
+
+                    });
+
+                    noResults.style.display =
+                        visibleCount === 0 ? "" : "none";
+
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

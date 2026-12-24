@@ -267,6 +267,7 @@ def task_create(request):
 
 
 
+
 @login_required
 def task_edit(request, task_id):
     task = get_object_or_404(
@@ -280,13 +281,14 @@ def task_edit(request, task_id):
 
         if form.is_valid():
             previous_status = task.status
+            new_status = form.cleaned_data["status"]
 
             form.save()
 
-            # Record activity only when the task becomes completed
+            # Record activity when the task becomes completed
             if (
-                previous_status != Task.Status.COMPLETED
-                and task.status == Task.Status.COMPLETED
+                previous_status != "COMPLETED"
+                and new_status == "COMPLETED"
             ):
                 Activity.objects.create(
                     user=request.user,
@@ -440,3 +442,22 @@ def learning_goal_delete(request, goal_id):
         messages.success(request, "Learning goal deleted successfully!")
 
     return redirect("learning_goal_list")
+
+
+
+@login_required
+def activity_history(request):
+
+    activities = Activity.objects.filter(
+        user=request.user
+    ).order_by("-created_at")
+
+    context = {
+        "activities": activities,
+    }
+
+    return render(
+        request,
+        "dashboard/activity_history.html",
+        context
+    )
